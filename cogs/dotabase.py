@@ -1022,7 +1022,10 @@ class Dotabase(MangoCog):
 		hero: The name of the hero
 		"""
 		await self.safe_defer(inter)
-		ability = session.query(Ability).filter_by(hero_id = hero.id, innate = 1).first()
+		ability = session.query(Ability)\
+			.filter_by(hero_id = hero.id, innate = 1)\
+			.order_by(Ability.slot)\
+			.first()
 		await self._ability(inter, ability)
 
 	@commands.slash_command()
@@ -1101,7 +1104,8 @@ class Dotabase(MangoCog):
 		embed.title = item.localized_name
 		embed.url = self.get_wiki_url(item)
 
-		embed.set_thumbnail(url=f"{self.vpkurl}{item.icon}")
+		if item.icon:
+			embed.set_thumbnail(url=f"{self.vpkurl}{item.icon}")
 
 		if item.lore and item.lore != "":
 			embed.set_footer(text=item.lore)
@@ -1469,7 +1473,7 @@ class Dotabase(MangoCog):
 
 
 	@commands.slash_command()
-	async def neutralitems(self, inter: disnake.CmdInter, tier: commands.Range[int, 0, 5] = 0):
+	async def neutralitems(self, inter: disnake.CmdInter, tier: commands.Range[int, 0, 4] = 0):
 		"""Displays neutral item information
 		
 		Parameters

@@ -77,7 +77,7 @@ For playing audio in a voice channel
 ```
 
 #### Dotabase
-For information about the game Dota 2 [Patch **7.41**]
+For information about the game Dota 2 [Patch **7.42a**]
 
 ```
 /abilities           | Shows all of the abilities/spells for that hero                                          

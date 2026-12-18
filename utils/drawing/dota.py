@@ -60,13 +60,12 @@ neutral_tier_colors = {
 	"5": "#e47b17",
 }
 
-# from in-game times
+# from scripts/npc/neutral_items.txt start_time (tiers 1-4 since 7.42)
 neutral_timings = {
-	"1": "7:00+",
-	"2": "17:00+",
-	"3": "27:00+",
-	"4": "37:00+",
-	"5": "60:00+",
+	"1": "0:00+",
+	"2": "15:00+",
+	"3": "30:00+",
+	"4": "50:00+",
 }
 
 vpkurl = None
@@ -85,7 +84,7 @@ def get_item_color(item, default=None):
 	if item.quality in item_quality_colors:
 		return item_quality_colors[item.quality]
 	elif item.neutral_tier is not None:
-		return neutral_tier_colors[item.neutral_tier]
+		return neutral_tier_colors.get(item.neutral_tier, default)
 	else:
 		return default
 
@@ -1120,7 +1119,7 @@ async def draw_neutralitems(selected_tier, all_neutral_items):
 
 	items_per_row = 6
 	table = Table(background=discord_color1)
-	for tier in range(1, 6):
+	for tier in range(1, len(neutral_timings) + 1):
 		header_row = [ColorCell(color=discord_color2) for i in range(items_per_row)]
 		header_row[0] = TextCell(f"Tier {tier}", color=neutral_tier_text_colors[str(tier)], font_size=25, padding=[10, 0, 10, 10], background=discord_color2)
 		header_row[items_per_row - 1] = TextCell(neutral_timings[str(tier)], color=discord_color0, font_size=25, padding=[10, 10, 10, 0], horizontal_align="right", background=discord_color2)
