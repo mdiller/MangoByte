@@ -564,12 +564,12 @@ voice = [
 
 [[package]]
 name = "dotabase"
-version = "8.0.2"
+version = "8.0.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sqlalchemy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/da/ec/15f77342fa9e21d6a9aaadfb74c44e0609b951c2580395d4c0b6734c9aa6/dotabase-8.0.2.tar.gz", hash = "sha256:f89f825c452fedfb28950d597f0c0bebaec8d00046a046218a0aa1ee1b7e365f", size = 19582182, upload-time = "2026-11-26T17:11:25.49Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/fe/afe280291a6829271396e24a03586f6e2f9fcc4e333a7802f4df9f54d531/dotabase-8.0.3.tar.gz", hash = "sha256:414c87c037139f6d9e059c645e4ea74ddb2e74fbf492e5952cfeece6816dbf7a", size = 19875748, upload-time = "2026-12-18T02:05:20.197Z" }
 
 [[package]]
 name = "feedparser"
